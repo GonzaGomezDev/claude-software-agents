@@ -7,6 +7,7 @@ dev_model: sonnet     # inherit (session model) | opus | sonnet | haiku — pick
 dev_effort: high      # low | medium | high | xhigh
 qa_model: opus        # inherit | opus | sonnet | haiku
 qa_effort: medium     # with qa_model: sonnet, use high
+dispatch: auto        # auto (the Tech Lead applies S-size changes and small bug fixes itself, unless it runs on a frontier model like Fable/Mythos) | always (the Tech Lead never edits code; S goes to one dev)
 max_fix_rounds: 3     # QA fail -> dev fix rounds before escalating to you
 frontend_skills:      # skills the frontend dev loads before UI work, comma-separated, e.g. frontend-design:frontend-design
 ui_url:               # local URL where the UI runs (e.g. http://localhost:3000), used by QA for the visual check

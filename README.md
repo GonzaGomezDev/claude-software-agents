@@ -37,7 +37,7 @@ sequenceDiagram
 
     U->>TL: /team agregar filtro por fecha
     TL->>TL: Lee config y clasifica: S · M · L
-    alt Tamaño S
+    alt Tamaño S (dispatch: auto)
         TL->>TL: Lo resuelve solo (0 subagentes)
     else Tamaño M / L
         TL->>GH: Crea issues + branch team/slug
@@ -60,7 +60,7 @@ sequenceDiagram
 
 | Tamaño | Cuándo | Quién trabaja |
 |---|---|---|
-| **S** | Cambio chico, una sola capa | Solo el Tech Lead (0 subagentes) |
+| **S** | Cambio chico o bug fix, una sola capa | Solo el Tech Lead (0 subagentes). Si el TL corre en un modelo frontera (Fable, Mythos) o con `dispatch: always`: 1 Dev, sin QA |
 | **M** | Feature en una capa, o chica en ambas | 1 Dev + QA |
 | **L** | Trabajo grande en front y back | Dev Front y Dev Back en paralelo + QA |
 
@@ -100,7 +100,7 @@ Mientras el modo equipo está activo, cualquier pedido que cambie código pasa p
 | Palanca | Qué hace |
 |---|---|
 | El TL es tu sesión | No hay una sesión extra de coordinador. Los devs y la QA no tienen la tool `Agent`, así que el TL es el hub por diseño. |
-| Tamaño S/M/L | Las tareas chicas no lanzan subagentes. |
+| Tamaño S/M/L | Las tareas chicas no lanzan subagentes (`dispatch: auto`). |
 | Briefs en disco | Cada dev recibe solo `.team/tasks/T<n>.md`, nunca la conversación. |
 | `SendMessage` en los fixes | El dev que falló sigue con su contexto y no vuelve a leer el repo. |
 | Reportes de ≤10 líneas | El contexto del TL no se infla. |
@@ -126,6 +126,7 @@ La captura que QA aprueba es la misma que va al PR, así que no se captura dos v
 | `dev_split` | `auto` | `fullstack` (un dev, lo más barato), `front-back` (siempre separa), `auto` (separa solo en L) |
 | `dev_model` / `dev_effort` | `sonnet` / `high` | `inherit` (el modelo de tu sesión), `opus`, `sonnet` o `haiku`, según tu plan |
 | `qa_model` / `qa_effort` | `opus` / `medium` | mismas opciones. Con `sonnet`, conviene effort `high` |
+| `dispatch` | `auto` | `auto`: el TL aplica él mismo los cambios S y los bug fixes chicos si corre en Opus o un modelo más barato. En un modelo frontera (Fable, Mythos), los delega. `always`: el TL nunca edita código y hasta un S va a un dev |
 | `max_fix_rounds` | `3` | rondas de QA→fix antes de escalarte |
 | `frontend_skills` | — | skills que el dev front carga antes de tocar UI (ej. `frontend-design:frontend-design`). `/team setup` los detecta solo |
 | `ui_url` | — | URL local de la app. QA saca una captura y revisa la UI visualmente |

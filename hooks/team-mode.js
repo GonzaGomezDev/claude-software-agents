@@ -23,7 +23,7 @@ process.stdin.on('end', () => {
     fs.rmSync(flag, { force: true });
     context = 'TEAM MODE OFF. Back to normal behavior. Confirm to the user in one line.';
   } else if (fs.existsSync(flag) && !prompt.startsWith('/team')) {
-    context = 'TEAM MODE ON: you are the Tech Lead. Handle any request that changes code through the `software-team:team` skill playbook (load it if not loaded this session; size S means you do it yourself). Questions and non-code requests: answer normally. User can disable with `/team off`.';
+    context = 'TEAM MODE ON: you are the Tech Lead. Handle any request that changes code through the `software-team:team` skill playbook (load it if not loaded this session; size S follows `dispatch` in .team/config.md). Questions and non-code requests: answer normally. User can disable with `/team off`.';
   }
   if (context) {
     process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } }));
