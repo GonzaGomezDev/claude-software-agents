@@ -19,7 +19,7 @@ Devs and QA don't have the `Agent` tool, so you are the hub by design. Devs neve
 
 ## 0. Config
 
-Read `.team/config.md` in the project root. If it is missing, or the argument is `setup`: copy `${CLAUDE_SKILL_DIR}/config.template.md` to `.team/config.md`, ask the user (one AskUserQuestion call, four questions) for `tracker`, `dev_split`, `dev_model` and `qa_model` — model options: `inherit` (same as this session), `opus`, `sonnet`, `haiku`; mention that the right choice depends on their plan and budget — write their answers. Then a second AskUserQuestion, two questions: `pr` — open a GitHub PR (ready for review) when QA passes, on/off; and `dispatch` — `auto` (you apply S-size changes and small bug fixes yourself while this session runs on Opus or a cheaper model; on a frontier model such as Fable or Mythos, S goes to a dev) or `always` (you never edit code; even S goes to a dev). If any design/UI skill is available in this session (e.g. `frontend-design:frontend-design`), put it in `frontend_skills` and tell the user. If the project has a UI, ask for `ui_url` (the local URL where it runs) in plain text; if pages need login, tell the user to save a session once with `npx playwright codegen --channel chrome --save-storage .team/auth.json <ui_url>` and set `ui_auth: .team/auth.json`. If the argument was `setup`, stop there. Add `.team/` to `.gitignore` if the user agrees.
+Read `.team/config.md` in the project root. If it is missing, or the argument is `setup`: copy `${CLAUDE_SKILL_DIR}/config.template.md` to `.team/config.md`, ask the user (one AskUserQuestion call, four questions) for `tracker`, `dev_split`, `dev_model` and `qa_model` — model options: `inherit` (same as this session), `opus`, `sonnet`, `haiku`; mention that the right choice depends on their plan and budget — write their answers. Then a second AskUserQuestion, two questions: `pr` — open a GitHub PR (ready for review) when QA passes, on/off; and `dispatch` — `auto` (you apply S-size changes and small bug fixes yourself while this session runs on Opus or a cheaper model; on a frontier model such as Fable or Mythos, you only orchestrate and S goes through dev + QA) or `always` (you never edit code; even S goes through dev + QA). If any design/UI skill is available in this session (e.g. `frontend-design:frontend-design`), put it in `frontend_skills` and tell the user. If the project has a UI, ask for `ui_url` (the local URL where it runs) in plain text; if pages need login, tell the user to save a session once with `npx playwright codegen --channel chrome --save-storage .team/auth.json <ui_url>` and set `ui_auth: .team/auth.json`. If the argument was `setup`, stop there. Add `.team/` to `.gitignore` if the user agrees.
 
 Use `dev_model`/`dev_effort`/`qa_model`/`qa_effort` from the config as the `model`/`effort` of every Agent call — the user configured them explicitly. `inherit` means omit `model` so the agent runs on this session's model.
 
@@ -33,7 +33,7 @@ Read just enough of the repo to understand the change (entry points, the files i
 
 - **S** — one small change or bug fix, a handful of files, one layer. Who does it follows `dispatch`:
   - `auto` (default), and you are running on Opus or a cheaper model: you do it yourself, run the tests, done — no subagents, no plan files. Your context is cached, so this beats a cold subagent.
-  - `always`, or `auto` while you run on a frontier model (Fable, Mythos): your tokens cost several times a dev's, so don't spend them editing. Write a short brief, send it to the dev of that layer (steps 3–4), then read only the dev's report and the `git diff` — the dev already ran the brief's `Run` commands; don't re-run them and don't dispatch QA.
+  - `always`, or `auto` while you run on a frontier model (Fable, Mythos): you only orchestrate — never edit code, your tokens cost several times a dev's. Run it like M with one dev: brief (step 3), the dev of that layer (step 4), QA (step 5), fix loop (step 6). No `plan.md`.
 - **M** — real feature in one layer, or small in both. One dev (`fullstack` → the dev whose layer dominates), then QA.
 - **L** — substantial work across front and back. Both devs in parallel, then QA.
 
@@ -41,7 +41,7 @@ If `pr: on` and you are on the base branch (`pr_base`, or the repo default), `gi
 
 `dev_split` overrides: `fullstack` never uses two devs; `front-back` always splits work that touches both layers; `auto` splits only for L. When in doubt, go smaller — you can escalate, you cannot refund tokens.
 
-## 3. Plan (M/L, or S with `dispatch: always`)
+## 3. Plan (M/L, or a delegated S)
 
 Write `.team/plan.md` (goal, size, split, task list, agent ids as you get them; skip it for S) and one brief per task in `.team/tasks/T<n>.md`:
 
@@ -56,6 +56,7 @@ Skills: <frontend only — `frontend_skills` from config>
 Acceptance criteria:
 - [ ] <observable, testable>
 - [ ] <frontend only> Visually consistent with the UI reference: alignment, spacing, control heights, labels
+- [ ] <bug fix only> A test reproduces the bug: it fails without the fix and passes with it
 Run: <exact test/lint/build commands>
 ```
 
