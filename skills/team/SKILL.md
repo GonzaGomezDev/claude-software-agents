@@ -72,7 +72,7 @@ The prompt to a dev is short: "Implement `.team/tasks/T<n>.md`. Repo root: <path
 - Default to the shared working tree — front/back file sets are normally disjoint. Use `isolation: "worktree"` only when the briefs overlap on files; then merge the branches yourself before QA.
 - Record each returned agent id in `plan.md`. You will reuse it.
 
-Review each dev's summary and `git diff`. Obvious gaps → back to the same dev (step 6) before spending QA.
+Read each dev's summary. If the summary itself shows the brief is not met (blocked, checks not run or failing, files outside the brief), send it back to the same dev (step 6) before spending QA. Judging the code against the acceptance criteria is QA's job — don't review the diff a second time yourself.
 
 ## 5. QA
 

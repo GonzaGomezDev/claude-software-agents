@@ -103,7 +103,7 @@ Mientras el modo equipo está activo, cualquier pedido que cambie código pasa p
 | Tamaño S/M/L | Las tareas chicas no lanzan subagentes (`dispatch: auto`). |
 | Briefs en disco | Cada dev recibe solo `.team/tasks/T<n>.md`, nunca la conversación. |
 | `SendMessage` en los fixes | El dev que falló sigue con su contexto y no vuelve a leer el repo. |
-| Reportes de ≤10 líneas | El contexto del TL no se infla. |
+| Reportes breves, sin volcar código | El contexto del TL no se infla. |
 | Tools mínimas por agente | Menos schemas por llamada. QA no puede editar. |
 | Modelos por rol | Los devs usan Sonnet (barato). QA usa Opus para la rigurosidad. |
 | Capturas por CLI | Playwright con tu Chrome: 0 tokens para capturar y ~1.4k para que QA la mire. |
