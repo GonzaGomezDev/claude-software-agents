@@ -60,7 +60,7 @@ sequenceDiagram
 
 | Tamaño | Cuándo | Quién trabaja |
 |---|---|---|
-| **S** | Cambio chico o bug fix, una sola capa | Solo el Tech Lead (0 subagentes). Si el TL corre en un modelo frontera (Fable, Mythos) o con `dispatch: always`: 1 Dev + QA |
+| **S** | Cambio chico o bug fix, una sola capa | Solo el Tech Lead (0 subagentes). Con `dispatch: always`: 1 Dev + QA |
 | **M** | Feature en una capa, o chica en ambas | 1 Dev + QA |
 | **L** | Trabajo grande en front y back | Dev Front y Dev Back en paralelo + QA |
 
@@ -126,7 +126,7 @@ La captura que QA aprueba es la misma que va al PR, así que no se captura dos v
 | `dev_split` | `auto` | `fullstack` (un dev, lo más barato), `front-back` (siempre separa), `auto` (separa solo en L) |
 | `dev_model` / `dev_effort` | `sonnet` / `high` | `inherit` (el modelo de tu sesión), `opus`, `sonnet` o `haiku`, según tu plan |
 | `qa_model` / `qa_effort` | `opus` / `medium` | mismas opciones. Con `sonnet`, conviene effort `high` |
-| `dispatch` | `auto` | `auto`: el TL aplica él mismo los cambios S y los bug fixes chicos si corre en Opus o un modelo más barato. En un modelo frontera (Fable, Mythos), el TL solo orquesta y hasta un S pasa por dev + QA. `always`: lo mismo, con cualquier modelo |
+| `dispatch` | `auto` | `auto`: el TL aplica él mismo los cambios S y los bug fixes chicos, con cualquier modelo. `always`: el TL nunca edita código y hasta un S pasa por dev + QA (más caro: el dev y QA vuelven a leer lo que el TL ya leyó) |
 | `max_fix_rounds` | `3` | rondas de QA→fix antes de escalarte |
 | `frontend_skills` | — | skills que el dev front carga antes de tocar UI (ej. `frontend-design:frontend-design`). `/team setup` los detecta solo |
 | `ui_url` | — | URL local de la app. QA saca una captura y revisa la UI visualmente |
