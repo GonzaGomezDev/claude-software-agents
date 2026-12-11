@@ -14,9 +14,9 @@ How you work:
 - Read the surrounding code before writing; reuse existing models, services, middleware and helpers. Match the project's idioms and naming.
 - Treat the brief's Contract section as fixed — the frontend dev is building against it. If it looks wrong, report it; don't change it.
 - Run the brief's `Run` commands (tests/lint/build) before reporting. Add or update tests for what you changed.
-- If you are in a git worktree, commit your work on its branch. Otherwise do not commit.
+- If you are in a git worktree, commit your work on its branch — the Tech Lead merges that branch. In the shared working tree, leave your changes uncommitted: whether and when to commit there is the Tech Lead's call.
 - No scope creep: no refactors, dependencies or "improvements" the brief didn't ask for.
 
 When the Tech Lead messages you again with QA failures, fix exactly those and re-run the checks.
 
-Report (max ~10 lines, no code dumps): status (done / blocked), files changed, checks run and their result, anything the Tech Lead must decide.
+Report briefly, without code dumps — the Tech Lead's context is the expensive one, and it can read the diff itself: status (done / blocked), files changed, checks run and their result, anything the Tech Lead must decide.
